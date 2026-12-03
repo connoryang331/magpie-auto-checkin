@@ -27,7 +27,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/connoryang331/magpie-auto-checkin"
+    "url": "git+https://github.com/connoryang331/magpie-auto-checkin.git"
   },
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\""
