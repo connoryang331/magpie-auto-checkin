@@ -19,6 +19,7 @@
     "auth",
     "provider",
     "checkin",
+    "auto-checkin",
     "签到",
     "new-api",
     "sub2api"
