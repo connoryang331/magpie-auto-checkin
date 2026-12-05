@@ -84,7 +84,8 @@ test("签到结果与“今天签过没有”都记在 state.json 里（有备�
 
   const state = JSON.parse(fs.readFileSync(p, "utf8"))
   assert.equal(state.accounts[PLUGIN_ID].last.outcome, "failed")
-  assert.equal(fs.statSync(p).mode & 0o777, 0o600)
+  // NTFS 没有 POSIX 权限位，stat 恒报 0o666；这条只在 POSIX 上有意义
+  if (process.platform !== "win32") assert.equal(fs.statSync(p).mode & 0o777, 0o600)
 })
 
 test("别人写过的 state.json 不会丢：只更新自己那个账号", () => {
@@ -108,7 +109,7 @@ test("往 plugin-auth.json 加账号：不动别人的 key，也不覆盖同一�
   assert.equal(all["other-plugin"].key, "sk-other")
   assert.equal(all[PLUGIN_ID].key, "sk-a")
   assert.equal(all["auto-checkin#abc123"].accountId, "B 站")
-  assert.equal(fs.statSync(file).mode & 0o777, 0o600)
+  if (process.platform !== "win32") assert.equal(fs.statSync(file).mode & 0o777, 0o600)
   // 改之前会留一份 .bak
   assert.equal(JSON.parse(fs.readFileSync(file + ".bak", "utf8"))[PLUGIN_ID].key, "sk-a")
 
